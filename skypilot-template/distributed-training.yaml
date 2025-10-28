@@ -118,24 +118,7 @@ run: |
   #   --epochs 10
   
   # 示例：测试多节点通信 / Example: Test multi-node communication
-  python -c "
-import torch
-import torch.distributed as dist
-import os
-
-# 初始化分布式环境 / Initialize distributed environment
-if dist.is_available():
-    print('Distributed available')
-    # dist.init_process_group(backend='nccl')
-    # rank = dist.get_rank()
-    # world_size = dist.get_world_size()
-    # print(f'Rank: {rank}, World size: {world_size}')
-
-print(f'Node rank: {os.environ.get(\"SKYPILOT_NODE_RANK\", \"N/A\")}')
-print(f'PyTorch version: {torch.__version__}')
-print(f'CUDA available: {torch.cuda.is_available()}')
-print(f'GPU count: {torch.cuda.device_count()}')
-"
+  python -c 'import torch; import os; print("Node rank:", os.environ.get("SKYPILOT_NODE_RANK", "N/A")); print("PyTorch version:", torch.__version__); print("CUDA available:", torch.cuda.is_available()); print("GPU count:", torch.cuda.device_count())'
   
   echo "Distributed training task completed"
 

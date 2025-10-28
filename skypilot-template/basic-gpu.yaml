@@ -70,7 +70,7 @@ run: |
   
   # 示例：打印 GPU 信息 / Example: Print GPU info
   nvidia-smi
-  python -c "import torch; print(f'PyTorch version: {torch.__version__}'); print(f'CUDA available: {torch.cuda.is_available()}'); print(f'GPU count: {torch.cuda.device_count()}')"
+  python -c 'import torch; print("PyTorch version:", torch.__version__); print("CUDA available:", torch.cuda.is_available()); print("GPU count:", torch.cuda.device_count())'
   
   echo "Task completed"
 
