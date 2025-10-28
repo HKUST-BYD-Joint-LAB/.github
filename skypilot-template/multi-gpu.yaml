@@ -88,7 +88,7 @@ run: |
   #   --epochs 10
   
   # 示例：测试多 GPU 可用性 / Example: Test multi-GPU availability
-  python -c 'import torch; print("PyTorch version:", torch.__version__); print("CUDA available:", torch.cuda.is_available()); print("GPU count:", torch.cuda.device_count()); [print(f"GPU {i}: {torch.cuda.get_device_name(i)}") for i in range(torch.cuda.device_count())]'
+  python -c 'import torch; print("PyTorch version:", torch.__version__); print("CUDA available:", torch.cuda.is_available()); print("GPU count:", torch.cuda.device_count()); [print("GPU " + str(i) + ": " + torch.cuda.get_device_name(i)) for i in range(torch.cuda.device_count())]'
   
   echo "Multi-GPU task completed"
 
