@@ -1,0 +1,98 @@
+# Jupyter Notebook 服务模板 / Jupyter Notebook Service Template
+#
+# 启动一个带有 GPU 支持的 Jupyter Notebook 服务器
+# Launch a Jupyter Notebook server with GPU support
+
+# 任务名称 / Task name
+name: jupyter-notebook
+
+# 资源配置 / Resource configuration
+resources:
+  # GPU 配置 / GPU configuration
+  accelerators: A6000:1
+  
+  # 端口映射（可选）/ Port mapping (optional)
+  # ports: 8888
+
+# 文件挂载 / File mounts
+# file_mounts:
+#   /notebooks:
+#     source: ~/notebooks
+#     mode: MOUNT
+#   /data:
+#     source: ~/datasets
+#     mode: MOUNT
+
+# 工作目录 / Working directory
+workdir: /notebooks
+
+# 环境设置 / Environment setup
+setup: |
+  # 安装 Jupyter 和相关扩展 / Install Jupyter and extensions
+  pip install --upgrade pip
+  pip install jupyter jupyterlab ipywidgets
+  # pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+  
+  # 安装常用数据科学库 / Install common data science libraries
+  # pip install numpy pandas matplotlib seaborn scikit-learn
+  # pip install transformers datasets accelerate
+  
+  # 配置 Jupyter / Configure Jupyter
+  jupyter notebook --generate-config
+  
+  # 设置密码（可选）/ Set password (optional)
+  # python -c "from jupyter_server.auth import passwd; print(passwd('your-password'))"
+  
+  echo "Jupyter environment setup completed"
+
+# 运行命令 / Run command
+run: |
+  # 显示 GPU 信息 / Display GPU info
+  nvidia-smi
+  
+  # 启动 Jupyter Notebook
+  # Launch Jupyter Notebook
+  echo "Starting Jupyter Notebook..."
+  echo "Access URL will be shown below"
+  echo "================================"
+  
+  # 启动 Jupyter Lab（推荐）/ Launch Jupyter Lab (recommended)
+  jupyter lab \
+    --ip=0.0.0.0 \
+    --port=8888 \
+    --no-browser \
+    --allow-root \
+    --NotebookApp.token='' \
+    --NotebookApp.password=''
+  
+  # 或者启动经典 Jupyter Notebook / Or launch classic Jupyter Notebook
+  # jupyter notebook \
+  #   --ip=0.0.0.0 \
+  #   --port=8888 \
+  #   --no-browser \
+  #   --allow-root \
+  #   --NotebookApp.token='' \
+  #   --NotebookApp.password=''
+
+# 服务配置 / Service configuration
+service:
+  # 副本数量 / Number of replicas
+  replicas: 1
+  
+  # 重启策略 / Restart policy
+  # restart_policy: never
+
+# 使用说明 / Usage Instructions
+# 
+# 1. 启动服务 / Launch service:
+#    sky launch jupyter-notebook.yaml --detach-setup
+#
+# 2. 获取访问 URL / Get access URL:
+#    sky status --endpoints jupyter-notebook
+#
+# 3. 或者使用端口转发 / Or use port forwarding:
+#    ssh -L 8888:localhost:8888 <cluster-name>
+#    然后在浏览器访问 / Then access in browser: http://localhost:8888
+#
+# 4. 停止服务 / Stop service:
+#    sky down jupyter-notebook

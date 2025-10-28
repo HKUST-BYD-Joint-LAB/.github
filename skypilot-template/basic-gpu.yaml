@@ -1,0 +1,81 @@
+# 基础单 GPU 任务模板 / Basic Single GPU Task Template
+#
+# 这是一个最简单的 SkyPilot 任务配置文件，适合单 GPU 训练或推理任务
+# This is the simplest SkyPilot task configuration for single GPU training or inference
+
+# 任务名称（可选）/ Task name (optional)
+name: basic-gpu-task
+
+# 资源配置 / Resource configuration
+resources:
+  # 指定 GPU 类型和数量 / Specify GPU type and count
+  accelerators: A6000:1
+  
+  # 云服务提供商（可选，留空则自动选择）/ Cloud provider (optional, auto-select if empty)
+  # cloud: aws
+  
+  # 区域（可选）/ Region (optional)
+  # region: us-west-2
+  
+  # CPU 和内存（可选）/ CPU and memory (optional)
+  # cpus: 8
+  # memory: 32
+
+# 文件挂载（可选）/ File mounts (optional)
+# 将本地文件或目录同步到远程实例
+# Sync local files or directories to remote instance
+# file_mounts:
+#   /remote/path/data:
+#     source: ~/local/path/data
+#     mode: COPY  # or MOUNT
+#   /remote/path/model:
+#     source: s3://bucket/model
+#     mode: COPY
+
+# 工作目录（可选）/ Working directory (optional)
+# 指定任务执行的工作目录
+# Specify working directory for task execution
+# workdir: ~/myproject
+
+# 环境设置 / Environment setup
+# 在运行任务之前执行的命令
+# Commands to execute before running the task
+setup: |
+  # 更新包管理器 / Update package manager
+  # sudo apt-get update
+  
+  # 安装 Python 依赖 / Install Python dependencies
+  pip install --upgrade pip
+  # pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+  # pip install transformers datasets
+  
+  # 或使用 requirements.txt / Or use requirements.txt
+  # pip install -r requirements.txt
+  
+  # 或使用 conda 环境 / Or use conda environment
+  # conda env create -f environment.yml
+  # conda activate myenv
+  
+  echo "Setup completed"
+
+# 运行命令 / Run command
+# 实际执行的任务命令
+# The actual task command to execute
+run: |
+  # 设置 CUDA 可见设备（单 GPU 通常为 0）/ Set CUDA visible devices (usually 0 for single GPU)
+  export CUDA_VISIBLE_DEVICES=0
+  
+  # 执行你的训练或推理脚本 / Execute your training or inference script
+  # python train.py --epochs 10 --batch-size 32
+  
+  # 示例：打印 GPU 信息 / Example: Print GPU info
+  nvidia-smi
+  python -c "import torch; print(f'PyTorch version: {torch.__version__}'); print(f'CUDA available: {torch.cuda.is_available()}'); print(f'GPU count: {torch.cuda.device_count()}')"
+  
+  echo "Task completed"
+
+# 资源限制（可选）/ Resource limits (optional)
+# num_nodes: 1  # 节点数量 / Number of nodes
+
+# 超时设置（可选，单位：秒）/ Timeout setting (optional, in seconds)
+# timeout: 3600  # 1 小时 / 1 hour
